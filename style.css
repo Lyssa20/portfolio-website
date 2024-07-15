@@ -226,7 +226,7 @@ section {
     font-weight: 600;
     transition: all 300ms ease;
     padding: 1rem;
-    width: 8rem;
+    width: 4rem;
     border-radius: 2rem
 }
 
@@ -266,9 +266,9 @@ section {
 }
 
 .about-containers {
-    gap: 4rem;
-    margin-bottom: 4rem;
-    margin-top: 4rem;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    margin-top: 2rem;
 }
 
 .about-details-container {
@@ -281,7 +281,7 @@ section {
 }
 
 .about.pic{
-    border-radius: 4rem;
+    border-radius: 2rem;
 }
 
 .arrow{
@@ -291,8 +291,8 @@ section {
 }
 
 .details-container {
-    padding: 4rem;
-    flex: 2;
+    padding: 2rem;
+    flex: 1;
     background: white;
     border-radius: 2rem;
     border: rgb(53, 53, 53) 0.1rem solid;
@@ -301,13 +301,13 @@ section {
   }
 
 .section-container{
-    gap: 8rem;
+    gap: 4rem;
     height: 80%;
 }
 
 .section__pic-container {
-    height: 800px;
-    width: 800px;
+    height: 400px;
+    width: 400px;
     margin: auto 0;
   }
 /* PROJECTS SECTION */
