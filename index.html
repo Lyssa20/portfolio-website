@@ -1,228 +1,510 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mediaqueries.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lisa Sikhosana — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #12120f;
+      --cream:  #f5f0e8;
+      --sand:   #e8dfd0;
+      --accent: #c8622a;
+      --muted:  #7a7060;
+      --light:  #faf8f4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(245,240,232,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand);
+    }
+    .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 3rem 4rem;
+      gap: 4rem;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,98,42,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { animation: fadeUp 0.9s ease both; }
+    .hero-eyebrow {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .hero-tagline {
+      font-size: 1.05rem; color: var(--muted); line-height: 1.7;
+      max-width: 420px; margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.8rem;
+      border-radius: 2px; font-size: 0.875rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: 2px solid var(--accent); }
+    .btn-primary:hover { background: #a84e1f; border-color: #a84e1f; }
+    .btn-outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    .hero-image-wrap {
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+    .hero-img-frame {
+      width: 340px; height: 400px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 16px 16px 0 var(--sand);
+    }
+    .hero-img-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .hero-img-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--sand) 0%, #d4c9b8 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.9rem; gap: 0.5rem;
+    }
+    .hero-img-placeholder svg { width: 60px; height: 60px; opacity: 0.4; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1; color: var(--ink); margin-bottom: 3rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--light); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-bio { font-size: 1rem; line-height: 1.8; color: var(--muted); }
+    .about-bio p + p { margin-top: 1rem; }
+    .about-bio strong { color: var(--ink); }
+    .skills-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .skill-group-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--sand);
+      border-radius: 2px;
+      font-size: 0.8rem; color: var(--ink);
+      background: var(--cream);
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--cream); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid; grid-template-columns: 180px 1fr;
+      gap: 2rem; padding: 2rem 0;
+      border-top: 1px solid var(--sand);
+    }
+    .timeline-item:last-child { border-bottom: 1px solid var(--sand); }
+    .timeline-date { font-size: 0.8rem; color: var(--muted); padding-top: 0.2rem; line-height: 1.5; }
+    .timeline-role { font-family: 'DM Serif Display', serif; font-size: 1.15rem; margin-bottom: 0.2rem; }
+    .timeline-org { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 0.75rem; }
+    .timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .timeline-desc li { margin-left: 1.2rem; margin-bottom: 0.3rem; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--light); }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .project-card {
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .project-img { width: 100%; height: 180px; object-fit: cover; background: var(--sand); display: block; }
+    .project-img-placeholder {
+      width: 100%; height: 180px;
+      background: linear-gradient(135deg, var(--sand), #c9bfaf);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: var(--muted);
+    }
+    .project-body { padding: 1.5rem; }
+    .project-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .project-links { display: flex; gap: 0.75rem; }
+    .project-link {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent); text-decoration: none;
+      border-bottom: 1px solid var(--accent); padding-bottom: 1px; transition: opacity 0.2s;
+    }
+    .project-link:hover { opacity: 0.65; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--ink); color: var(--cream); }
+    #contact .section-label { color: #c8622a; }
+    #contact .section-title { color: var(--cream); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-intro { font-size: 1rem; color: #b0a898; line-height: 1.8; }
+    .contact-items { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item a {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none; color: var(--cream);
+      font-size: 0.9rem; transition: color 0.2s;
+    }
+    .contact-item a:hover { color: var(--accent); }
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .contact-icon svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0c0c09; color: var(--muted);
+      text-align: center; padding: 1.5rem;
+      font-size: 0.8rem; letter-spacing: 0.04em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 3rem; }
+      .hero-image-wrap { order: -1; }
+      .hero-img-frame { width: 260px; height: 300px; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+  </style>
 </head>
 <body>
-    <nav id="desktop.nav">
-        <div class="logo">Lisa Sikhosana</div>
-        <div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-    <nav id="hamburger-nav">
-    <div class="logo">Lisa Sikhosana</div>
-    <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
-        </div>
-        <div class="menu-links">
-            <li><a href="#about" onclick="toggleMenu()">About</a></li>
-            <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li> 
-        </div>
-    </div>
-    </nav>
-    <section class="Profile">
-        <div class="section_pic-container">
-            <img src="./Assets/Portfolio Pic 1.png" alt="Lisa Sikhosana profile picture" />
-        </div>
-        <div class="section__text">
-            <p class="section__text__p1">Hello I'm</p>
-            <h1 class="title">Lisa Sikhosana</h1>
-            <p class="section__text__p2">Welcome to my portfolio</p>
-            <div class="btn-container">
-                <button class="btn btn-color-2"
-                 onclick="window.open('./Assets/Resume.pdf')"
-                 >Download Cv</button>
-                <button class="btn btn-color-1" 
-                onclick="location.href='./#contact'">
-                Contact Info</button>
-        </div>
-        <div id="socials-container">
-            <img src="./Assets/linkedin.png" 
-            alt="My Linkedin Profile"
-            class="icon" 
-            onclick="location.href='https://www.linkedin.com/in/lisa-sikhosana-37635327b/'"
-            />
-        </div>
-        </div>
-    </section>
-    <section id="about">
-        <p class="section__text__p1">Get To Know More</p>
-        <h1 class="title">About Me</h1>
-        <div class="section-container">
-            <div class="section__pic-container">
-                <img src="./Assets/About Me.png" 
-                alt="Profile Picture"
-                class="about-pic">
-            </div>
-            <div class="about-details-containet">
-                <div class="about-containers">
-                    <div class="details.container">
-                        <img 
-                        src="./Assets/experience.png" 
-                        alt="Experience icon"
-                        class="icon"
-                        />
-              <h3>Experience</h3>
-              <p> 3 years <br />Computer Scince Student</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>International Secondary Certificate with Merit</p>
-            </div>
-                    </div>
-                    <div class="text-container">
-                        <p>As a high school graduate, I am thrilled to embark on my academic journey in Germany. 
-                            The prospect of experiencing Germany's renowned education and vibrant culture is incredibly enticing. 
-                            I am eager to immerse myself in rigorous studies, integrate into a new community, and expand my horizons to carve out a promising future.
-                            Ich freue mich darauf, mein Wissen und meine Leidenschaft in Deutschland zu vertiefen!</p>
-                    </div>
-                </div>
-            </div>
-            <img 
-            src="./Assets/arrow.png" 
-            alt="Arrow icon" 
-            class="icon arrow" 
-            onclick="location.href='./#projects'"
-            />
-    </section>
-    <section id="projects">
-        <p class="section__text__p1">Check Through My Recent</p>
-        <h1 class="title">Projects</h1>
-        <div class="experience-details-container">
-          <div class="about-containers">
-            <div class="details-container color-container">
-              <div class="article-container">
-                <img
-                  src="./Assets/Data Validation(1).jpeg"
-                  alt="Project 1"
-                  class="project-img"
-                />
-</div>
-<h2 class="experience-sub-title project-title">Data Validation Task</h2>
-<div class="btn-container">
-  <button
-    class="btn btn-color-2 project-btn"
-    onclick="location.href='https://www.linkedin.com/in/lisa-sikhosana-37635327b/'"
-  >
-    Linkedin
-</button>
-<button
-  class="btn btn-color-2 project-btn"
-  onclick="location.href='https://drive.google.com/drive/folders/13Qr5paW6QpccBCrcjQxvTGXhF6q-Zkxt?usp=sharing'"
->
-Google drive
-</button>
-</div>
-</div>
-<div class="details-container color-container">
-    <div class="article-container">
-      <img
-        src="./Assets/Rock,Paper,Scissors (2).jpeg"
-        alt="Project 2"
-        class="project-img"
-      />
-    </div>
-    <h2 class="experience-sub-title project-title">Rock, Paper, Scissors Game</h2>
-    <div class="btn-container">
-      <button
-        class="btn btn-color-2 project-btn"
-        onclick="location.href='https://www.linkedin.com/in/lisa-sikhosana-37635327b/'"
-      >
-        Linkedin
-      </button>
-      <button
-        class="btn btn-color-2 project-btn"
-        onclick="location.href='https://drive.google.com/drive/folders/13Qr5paW6QpccBCrcjQxvTGXhF6q-Zkxt?usp=sharing'"
-      >
-        Google Drive
-      </button>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Lisa Sikhosana</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Computer Science Student</p>
+    <h1 class="hero-name">Lisa<br>Sikhosana</h1>
+    <p class="hero-tagline">
+      First-year CS student at the University of Georgia, originally from Manzini, Eswatini.
+      Passionate about building practical tech solutions, data systems, and clean code.
+    </p>
+    <div class="hero-actions">
+      <a href="Assets/CV.pdf" class="btn btn-primary" download>Download CV</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
   </div>
-  <div class="details-container color-container">
-    <div class="article-container">
-      <img
-        src="./Assets/Password generator(3).jpeg"
-        alt="Project 3"
-        class="project-img"
-      />
+  <div class="hero-image-wrap">
+    <div class="hero-img-frame">
+      <img src="Assets/profile.png" alt="Lisa Sikhosana"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+      <div class="hero-img-placeholder" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <span>Profile Photo</span>
+      </div>
     </div>
-    <h2 class="experience-sub-title project-title">Password Generator</h2>
-    <div class="btn-container">
-      <button
-        class="btn btn-color-2 project-btn"
-        onclick="location.href='https://www.linkedin.com/in/lisa-sikhosana-37635327b/'"
-      >
-        Linkedin
-      </button>
-      <button
-        class="btn btn-color-2 project-btn"
-        onclick="location.href='https://drive.google.com/drive/folders/13Qr5paW6QpccBCrcjQxvTGXhF6q-Zkxt?usp=sharing'"
-      >
-        Google Drive
-      </button>
-    </div>
-    </div>
-    </div>
-    </div>
-    <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-        <p class="section__text__p1">Get in Touch</p>
-        <h1 class="title">Contact Me</h1>
-        <div class="contact-info-upper-container">
-          <div class="contact-info-container">
-            <img
-              src="./Assets/email.png"
-              alt="Email icon"
-              class="icon contact-icon email-icon"
-            />
-            <p><a href="mailto:examplemail@gmail.com">Example@gmail.com</a></p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label reveal">Get to know me</p>
+    <h2 class="section-title reveal">About Me</h2>
+    <div class="about-grid">
+      <div class="about-bio reveal">
+        <p>
+          I'm <strong>Lisa Sikhosana</strong>, a first-year Computer Science student at the
+          <strong>University of Georgia</strong> in Tbilisi (GPA 3.50), originally from
+          Manzini, Eswatini. I'm motivated by a curiosity for how technology shapes everyday life —
+          and a drive to bring those solutions back home.
+        </p>
+        <p>
+          My academic foundation includes <strong>C++, data structures &amp; algorithms,
+          computer architecture, office systems,</strong> and discrete mathematics.
+          Outside of class, I enjoy working on small projects, automating repetitive tasks,
+          and learning new tools.
+        </p>
+        <p>
+          I previously attended <strong>Enjabulweni School</strong> in Manzini, where I
+          graduated with Merit and earned an ICDL Certificate (88%), awards in Mathematics,
+          and an ABRSM Music Theory Certificate.
+        </p>
+      </div>
+      <div class="skills-list reveal">
+        <div>
+          <p class="skill-group-label">Programming</p>
+          <div class="skill-tags">
+            <span class="tag">Java (Intermediate)</span>
+            <span class="tag">C++ (Intermediate)</span>
+            <span class="tag">Python (Beginner)</span>
+            <span class="tag">HTML (Beginner)</span>
+          </div>
         </div>
-        <div class="contact-info-container">
-          <img
-            src="./Assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />      
-          <p><a href="https://www.linkedin.com/in/lisa-sikhosana-37635327b/">LinkedIn</a></p>
+        <div>
+          <p class="skill-group-label">Data &amp; Tools</p>
+          <div class="skill-tags">
+            <span class="tag">Excel (Advanced + Macros)</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Microsoft Access</span>
+            <span class="tag">Microsoft Publisher</span>
+            <span class="tag">NetBeans</span>
+            <span class="tag">XAMPP</span>
+          </div>
+        </div>
+        <div>
+          <p class="skill-group-label">Software &amp; Systems</p>
+          <div class="skill-tags">
+            <span class="tag">Microsoft Office Suite</span>
+            <span class="tag">Windows OS</span>
+          </div>
+        </div>
+        <div>
+          <p class="skill-group-label">Languages</p>
+          <div class="skill-tags">
+            <span class="tag">English (Native)</span>
+            <span class="tag">French (Intermediate)</span>
+            <span class="tag">German (Beginner)</span>
+          </div>
         </div>
       </div>
-    </section>      
-    <footer>
-        <nav>
-          <div class="nav-links-container">
-            <ul class="nav-links">
-              <li><a href="#about">About</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label reveal">Work history</p>
+    <h2 class="section-title reveal">Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2025 — Present<br>Tbilisi, Georgia</div>
+        <div>
+          <p class="timeline-role">Teaching Assistant</p>
+          <p class="timeline-org">U.S. Kindergarten / Preschool Genius Kids</p>
+          <ul class="timeline-desc">
+            <li>Supported classroom instruction and organised educational materials for young learners.</li>
+            <li>Tracked student progress and maintained structured records, building skills in reporting and organisation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Mar – May 2024<br>Manzini, Eswatini</div>
+        <div>
+          <p class="timeline-role">Data Entry Clerk</p>
+          <p class="timeline-org">Enjabulweni School Library</p>
+          <ul class="timeline-desc">
+            <li>Catalogued 3,000+ library resources in Excel, improving search and retrieval efficiency.</li>
+            <li>Achieved near 100% data accuracy across all records.</li>
+            <li>Built Excel macros and formulas that reduced processing time by 30%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Jan – Feb 2023<br>Manzini, Eswatini</div>
+        <div>
+          <p class="timeline-role">Dental Assistant Intern</p>
+          <p class="timeline-org">The Dental Surgery</p>
+          <ul class="timeline-desc">
+            <li>Provided chairside support during dental procedures with attention to protocol and patient comfort.</li>
+            <li>Collaborated with a multidisciplinary team in a professional healthcare environment.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">Jan 2022 – Nov 2022<br>Manzini, Eswatini</div>
+        <div>
+          <p class="timeline-role">School Prefect</p>
+          <p class="timeline-org">Enjabulweni School</p>
+          <ul class="timeline-desc">
+            <li>Served as liaison between 300+ students and administration; contributed to a 20% increase in student satisfaction.</li>
+            <li>Led charity drives collecting 500+ clothing items and 1,000 lbs of food for the local community.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">What I've built</p>
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <img class="project-img" src="Assets/project1.jpeg" alt="Data Validation Task"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+        <div class="project-img-placeholder" style="display:none">📊</div>
+        <div class="project-body">
+          <p class="project-title">Data Validation Task</p>
+          <p class="project-desc">A data cleaning and validation project using spreadsheet tools to ensure accuracy and consistency across large datasets.</p>
+          <div class="project-links">
+            <a href="https://www.linkedin.com/in/lisa-sikhosana-37635327" target="_blank" class="project-link">LinkedIn</a>
+            <a href="#" class="project-link">Google Drive</a>
           </div>
-        </nav>
-        <p>Copyright &#169; 2024 Lisa Sikhosana. All Rights Reserved.</p>
-      </footer>
-    <script src="script.js"></script>    
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="Assets/project2.jpeg" alt="Rock Paper Scissors"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+        <div class="project-img-placeholder" style="display:none">✊</div>
+        <div class="project-body">
+          <p class="project-title">Rock, Paper, Scissors Game</p>
+          <p class="project-desc">A classic game built with programming logic, demonstrating conditional statements, user input handling, and randomisation.</p>
+          <div class="project-links">
+            <a href="https://www.linkedin.com/in/lisa-sikhosana-37635327" target="_blank" class="project-link">LinkedIn</a>
+            <a href="#" class="project-link">Google Drive</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="Assets/project3.jpeg" alt="Password Generator"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+        <div class="project-img-placeholder" style="display:none">🔐</div>
+        <div class="project-body">
+          <p class="project-title">Password Generator</p>
+          <p class="project-desc">A secure password generator that creates randomised, strong passwords — applying string manipulation and security fundamentals.</p>
+          <div class="project-links">
+            <a href="https://www.linkedin.com/in/lisa-sikhosana-37635327" target="_blank" class="project-link">LinkedIn</a>
+            <a href="#" class="project-link">Google Drive</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label reveal">Let's connect</p>
+    <h2 class="section-title reveal">Get In Touch</h2>
+    <div class="contact-grid">
+      <p class="contact-intro reveal">
+        I'm currently open to internship opportunities in Eswatini, particularly in IT, 
+        software development, data, or systems support. If you think there's a fit —
+        or you just want to say hello — feel free to reach out!
+      </p>
+      <div class="contact-items reveal">
+        <div class="contact-item">
+          <a href="mailto:lisasikhosana20@gmail.com">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            lisasikhosana20@gmail.com
+          </a>
+        </div>
+        <div class="contact-item">
+          <a href="https://www.linkedin.com/in/lisa-sikhosana-37635327" target="_blank">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zm2-3a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+            </div>
+            linkedin.com/in/lisa-sikhosana-37635327
+          </a>
+        </div>
+        <div class="contact-item">
+          <a href="tel:+995571084726">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+            </div>
+            +995 571 084 726
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Lisa Sikhosana · All Rights Reserved</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
