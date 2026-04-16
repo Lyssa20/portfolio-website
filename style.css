@@ -61,7 +61,16 @@ a:hover{
 }
 
 section {
-    padding: 5vh 10rem;
+    padding: 5vh 5%;
+}
+
+/* hide hamburger menu on big screens */
+#hamburger-nav {
+    display: none;
+}
+
+.menu-links li {
+    list-style: none;
 }
 
 #profile {
@@ -83,15 +92,16 @@ section {
 }
 
 .title {
-    font-size: 3rem;
+    font-size: 3.5rem;
 }
 
 .section__text__p2 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: #6c63ff;
+    font-size: 1.8rem;
 }
 
+.section__pic-container img {
+    width: 400px;
+}
 /* buttons */
 .btn {
     padding: 1rem 1.5rem;
